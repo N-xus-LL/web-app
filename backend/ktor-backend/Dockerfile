@@ -37,6 +37,10 @@ RUN --mount=type=cache,target=/root/.gradle \
 # Runtime stage
 # ==========================================
 FROM eclipse-temurin:25-jre
+# Install curl for Docker health checks
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /home/build/server/build/libs/server-all.jar /app/server.jar
 EXPOSE 8080
